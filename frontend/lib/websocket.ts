@@ -5,7 +5,7 @@ export function connectPipelineWebSocket(
   onMessage: MessageHandler
 ): WebSocket {
   const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-  const wsHost = window.location.host;
+  const wsHost = 'localhost:8080';
   const ws = new WebSocket(`${wsProtocol}//${wsHost}/ws/pipeline?projectId=${projectId}`);
 
   ws.onmessage = (event) => {

@@ -1,6 +1,7 @@
 package com.videoagent.agent.orchestrator;
 
 import com.videoagent.agent.character.CharacterAgent;
+import com.videoagent.agent.image.ImageAgent;
 import com.videoagent.agent.script.ScriptAgent;
 import com.videoagent.agent.storyboard.StoryboardAgent;
 import com.videoagent.repository.ProjectRepository;
@@ -14,15 +15,17 @@ public class DramaPipeline {
     private final ScriptAgent scriptAgent;
     private final CharacterAgent characterAgent;
     private final StoryboardAgent storyboardAgent;
+    private final ImageAgent imageAgent;
     private final PipelineEngine pipelineEngine;
     private final ProjectRepository projectRepository;
 
     public DramaPipeline(ScriptAgent scriptAgent, CharacterAgent characterAgent,
-                         StoryboardAgent storyboardAgent, PipelineEngine pipelineEngine,
-                         ProjectRepository projectRepository) {
+                         StoryboardAgent storyboardAgent, ImageAgent imageAgent,
+                         PipelineEngine pipelineEngine, ProjectRepository projectRepository) {
         this.scriptAgent = scriptAgent;
         this.characterAgent = characterAgent;
         this.storyboardAgent = storyboardAgent;
+        this.imageAgent = imageAgent;
         this.pipelineEngine = pipelineEngine;
         this.projectRepository = projectRepository;
     }
@@ -58,6 +61,15 @@ public class DramaPipeline {
                     @Override
                     public void execute(Long pid) throws Exception {
                         storyboardAgent.generate(pid);
+                    }
+                },
+                new PipelineStep() {
+                    @Override
+                    public String getName() { return "IMAGE"; }
+
+                    @Override
+                    public void execute(Long pid) throws Exception {
+                        imageAgent.generate(pid);
                     }
                 }
         );

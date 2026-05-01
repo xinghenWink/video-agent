@@ -7,18 +7,22 @@ import com.videoagent.model.Script;
 import com.videoagent.repository.SceneRepository;
 import com.videoagent.repository.ScriptRepository;
 import com.videoagent.service.LlmRouter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.videoagent.util.JsonUtils;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class ScriptAgent {
+
+    private static final Logger log = LoggerFactory.getLogger(ScriptAgent.class);
 
     private final LlmRouter llmRouter;
     private final ScriptRepository scriptRepository;
@@ -35,6 +39,8 @@ public class ScriptAgent {
 
     @Transactional
     public Script generate(Long projectId, String intent) throws IOException {
+        log.info("ScriptAgent: generating script for project {}", projectId);
+
         String promptTemplate = loadPrompt("prompts/script-generation.txt");
         String prompt = promptTemplate.replace("{intent}", intent);
 
@@ -44,7 +50,9 @@ public class ScriptAgent {
                 .call()
                 .content();
 
-        String jsonContent = extractJson(response);
+        log.info("ScriptAgent: LLM response received, length={}", response.length());
+
+        String jsonContent = JsonUtils.extractJson(response);
         JsonNode root = objectMapper.readTree(jsonContent);
 
         Script script = Script.builder()
@@ -54,6 +62,7 @@ public class ScriptAgent {
                 .version(1)
                 .build();
         script = scriptRepository.save(script);
+        log.info("ScriptAgent: script saved, id={}", script.getId());
 
         if (root.has("scenes") && root.get("scenes").isArray()) {
             for (JsonNode sceneNode : root.get("scenes")) {
@@ -66,6 +75,7 @@ public class ScriptAgent {
                         .build();
                 sceneRepository.save(scene);
             }
+            log.info("ScriptAgent: {} scenes saved", root.get("scenes").size());
         }
 
         return script;
@@ -76,15 +86,4 @@ public class ScriptAgent {
         return resource.getContentAsString(StandardCharsets.UTF_8);
     }
 
-    private String extractJson(String response) {
-        String trimmed = response.trim();
-        if (trimmed.startsWith("```")) {
-            int firstNewline = trimmed.indexOf('\n');
-            int lastBacktick = trimmed.lastIndexOf("```");
-            if (firstNewline > 0 && lastBacktick > firstNewline) {
-                return trimmed.substring(firstNewline + 1, lastBacktick).trim();
-            }
-        }
-        return trimmed;
-    }
 }

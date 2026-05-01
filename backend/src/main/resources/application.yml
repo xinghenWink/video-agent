@@ -18,25 +18,36 @@ spring:
 
 # Spring AI - DeepSeek via OpenAI-compatible API
 spring.ai.openai:
-  api-key: ${DEEPSEEK_API_KEY}
+  api-key:
   base-url: https://api.deepseek.com
   chat:
     options:
-      model: deepseek-chat
+      model: deepseek-v4-flash
       temperature: 0.8
 
 # Video Agent custom config
 video-agent:
   llm:
     models:
-      deepseek-v3:
+      deepseek-v4-flash:
         provider: openai-compatible
         base-url: https://api.deepseek.com
-        api-key: ${DEEPSEEK_API_KEY}
-        model-name: deepseek-chat
+        api-key:
+        model-name: deepseek-v4-flash
     routing:
-      script: deepseek-v3
-      character: deepseek-v3
-      storyboard: deepseek-v3
+      script: deepseek-v4-flash
+      character: deepseek-v4-flash
+      storyboard: deepseek-v4-flash
     fallback-chain:
-      - deepseek-v3
+      - deepseek-v4-flash
+  image:
+    models:
+      kling:
+        provider: kling
+        access-key: ${KLING_ACCESS_KEY:}
+        secret-key: ${KLING_SECRET_KEY:}
+        model-name: kling-v1
+        default-aspect-ratio: "16:9"
+    default-model: kling
+    fallback-chain:
+      - kling

@@ -44,7 +44,7 @@ public class PipelineTask {
     }
 
     public enum PipelineStep {
-        SCRIPT, CHARACTER, STORYBOARD
+        SCRIPT, CHARACTER, STORYBOARD, IMAGE
     }
 
     public enum TaskStatus {

@@ -70,14 +70,16 @@ export default function ProjectDetail() {
   }, [projectId]);
 
   useEffect(() => {
-    fetchProject();
-  }, [fetchProject]);
+    if (projectId) {
+      fetchProject();
+    }
+  }, [fetchProject, projectId]);
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || !projectId) return;
 
     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsHost = window.location.host;
+    const wsHost = 'localhost:8080';
     const ws = new WebSocket(`${wsProtocol}//${wsHost}/ws/pipeline?projectId=${projectId}`);
 
     ws.onmessage = (event) => {
@@ -101,8 +103,9 @@ export default function ProjectDetail() {
   }, [running, projectId, fetchProject]);
 
   const handleRun = async () => {
+    if (!projectId) return;
     setRunning(true);
-    setPipelineStatus({ SCRIPT: 'RUNNING', CHARACTER: 'PENDING', STORYBOARD: 'PENDING' });
+    setPipelineStatus({ SCRIPT: 'RUNNING', CHARACTER: 'PENDING', STORYBOARD: 'PENDING', IMAGE: 'PENDING' });
     try {
       await fetch(`/api/projects/${projectId}/run`, { method: 'POST' });
     } catch (err) {
@@ -111,7 +114,7 @@ export default function ProjectDetail() {
     }
   };
 
-  if (loading) {
+  if (loading || !projectId) {
     return (
       <main className="min-h-screen p-8">
         <p className="text-gray-500">加载中...</p>

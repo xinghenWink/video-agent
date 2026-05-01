@@ -8,6 +8,7 @@ const STEPS = [
   { key: 'SCRIPT', label: '剧本生成', icon: '1' },
   { key: 'CHARACTER', label: '角色提取', icon: '2' },
   { key: 'STORYBOARD', label: '分镜拆解', icon: '3' },
+  { key: 'IMAGE', label: '分镜图生成', icon: '4' },
 ];
 
 export default function PipelineProgress({ status }: PipelineProgressProps) {

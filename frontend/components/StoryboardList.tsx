@@ -9,6 +9,7 @@ interface Storyboard {
   description: string;
   dialogue: string;
   prompt: string;
+  imageUrl?: string;
 }
 
 interface Scene {
@@ -57,10 +58,20 @@ export default function StoryboardList({ scenes }: StoryboardListProps) {
                     {scene.storyboards.map((shot) => (
                       <div
                         key={shot.id}
-                        className="w-72 flex-shrink-0 border rounded-lg overflow-hidden"
+                        className="w-80 flex-shrink-0 border rounded-lg overflow-hidden"
                       >
-                        <div className="bg-gray-100 aspect-video flex items-center justify-center text-gray-400 text-sm">
-                          {shot.cameraAngle || '分镜图'}
+                        <div className="bg-gray-100 aspect-video flex items-center justify-center overflow-hidden">
+                          {shot.imageUrl ? (
+                            <img
+                              src={shot.imageUrl}
+                              alt={`Shot ${shot.shotIndex}`}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <span className="text-gray-400 text-sm">
+                              {shot.cameraAngle || '分镜图'}
+                            </span>
+                          )}
                         </div>
                         <div className="p-3">
                           <div className="flex items-center gap-2 mb-2">

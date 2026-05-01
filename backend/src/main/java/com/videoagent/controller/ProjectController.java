@@ -22,16 +22,19 @@ public class ProjectController {
     private final SceneRepository sceneRepository;
     private final CharacterRepository characterRepository;
     private final StoryboardRepository storyboardRepository;
+    private final StoryboardImageRepository storyboardImageRepository;
     private final PipelineTaskRepository taskRepository;
 
     public ProjectController(ProjectRepository projectRepository, ScriptRepository scriptRepository,
                              SceneRepository sceneRepository, CharacterRepository characterRepository,
-                             StoryboardRepository storyboardRepository, PipelineTaskRepository taskRepository) {
+                             StoryboardRepository storyboardRepository, StoryboardImageRepository storyboardImageRepository,
+                             PipelineTaskRepository taskRepository) {
         this.projectRepository = projectRepository;
         this.scriptRepository = scriptRepository;
         this.sceneRepository = sceneRepository;
         this.characterRepository = characterRepository;
         this.storyboardRepository = storyboardRepository;
+        this.storyboardImageRepository = storyboardImageRepository;
         this.taskRepository = taskRepository;
     }
 
@@ -155,6 +158,8 @@ public class ProjectController {
                     sbd.setDescription(sb.getDescription());
                     sbd.setDialogue(sb.getDialogue());
                     sbd.setPrompt(sb.getPrompt());
+                    storyboardImageRepository.findByStoryboardId(sb.getId())
+                            .ifPresent(img -> sbd.setImageUrl(img.getImageUrl()));
                     return sbd;
                 }).collect(Collectors.toList()));
 

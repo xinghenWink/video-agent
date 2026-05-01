@@ -58,5 +58,6 @@ public class ProjectResponse {
         private String description;
         private String dialogue;
         private String prompt;
+        private String imageUrl;
     }
 }
