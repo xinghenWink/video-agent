@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: video-agent
+  datasource:
+    url: jdbc:h2:mem:videoagent
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+# Spring AI - DeepSeek via OpenAI-compatible API
+spring.ai.openai:
+  api-key: ${DEEPSEEK_API_KEY}
+  base-url: https://api.deepseek.com
+  chat:
+    options:
+      model: deepseek-chat
+      temperature: 0.8
+
+# Video Agent custom config
+video-agent:
+  llm:
+    models:
+      deepseek-v3:
+        provider: openai-compatible
+        base-url: https://api.deepseek.com
+        api-key: ${DEEPSEEK_API_KEY}
+        model-name: deepseek-chat
+    routing:
+      script: deepseek-v3
+      character: deepseek-v3
+      storyboard: deepseek-v3
+    fallback-chain:
+      - deepseek-v3

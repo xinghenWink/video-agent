@@ -1,0 +1,33 @@
+你是一位专业的分镜师。请将以下短剧场景拆分为具体的分镜。
+
+场景信息：
+- 场景{sceneIndex}：{sceneDescription}
+- 地点：{location}
+- 时间：{timeOfDay}
+
+场景对白：
+{dialogues}
+
+角色设定：
+{characterInfo}
+
+要求：
+1. 每个场景拆分为3-6个分镜
+2. 每个分镜包含：镜头角度、画面描述、对白、以及用于AI图像生成的英文Prompt
+3. 镜头角度包括：全景、中景、近景、特写、俯拍、仰拍等
+4. 英文Prompt要详细描述画面构图、人物姿态、光影氛围
+
+请以JSON格式返回，格式如下：
+{
+  "storyboards": [
+    {
+      "shotIndex": 1,
+      "cameraAngle": "镜头角度",
+      "description": "中文画面描述",
+      "dialogue": "该镜头的对白（如有）",
+      "prompt": "Detailed English prompt for AI image generation, including composition, character poses, lighting, atmosphere"
+    }
+  ]
+}
+
+只返回JSON，不要有其他文字。
